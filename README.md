@@ -102,7 +102,7 @@ To put it at another address, write that into `Page` in [`GridMap.m`](GridMap.m)
 - Only one real building has been tried, and only from a recording. The lost robot is the robot that drew the map, a few minutes later or earlier. Another robot, with another laser, sees a building differently. No real one has been tried, and in rough simulations of one on this floor, fewer than half of the lost robots became sure with the small map from the code.
 - The simulated buildings have straight walls, no glass and nobody walking around.
 - The robots do not choose their own way. In the simulation, a planner that knows every wall chooses their routes: past every room it can get into for the first robot, past three random spots for a lost one.
-- The robots read the code from its image file. One phone has read a slightly smaller code of this kind (97 instead of 105 squares on each side) from a screen. Other phones, a camera on a robot and a code on paper have not been tried.
+- The robots read the code from its image file. An iPhone has read it from a screen and opened the map. Other phones, a camera on a robot and a code on paper have not been tried.
 - There is no loop closing: the robot never goes back to correct its past path. That was not needed for the 202 m of the recording or for simulated drives of up to 870 m, but it would be for much longer ones.
 - Simulated floors of twice the size (1800 m²) take 1.1 to 1.2 kB (8 were tried). One code holds up to 2.8 kB, but the more it holds, the harder it is for a phone to read.
 
