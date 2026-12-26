@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A building in a QR code</title>
+<meta name="description" content="A robot's map of a real office floor in one QR code. Scan it, and find the lost robot.">
+<link rel="icon" href="data:,">
+<style>
+/* The page looks like the map: grey is what nobody has seen, white is floor, black is wall. */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { background: #808080; color: #000; font: 16px/1.35 system-ui, sans-serif; -webkit-text-size-adjust: 100%; touch-action: manipulation }
+body { margin: 0 auto; padding: 10px; max-width: 46rem; display: grid; gap: 10px }
+header, #more { background: #fff; border: 5px solid #000; padding: 8px 12px }
+header { min-height: 8.1rem }
+h1, h2 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.2 }
+h2 { font-size: 1.1rem }
+h2:not(:first-child) { margin-top: 1.4em }
+p { margin: 0 0 .6em }
+header p { margin: 0 }
+#front a { display: block; width: min(100%, 462px); margin: auto; border: 5px solid #000 }
+#front img { display: block; width: 100%; image-rendering: pixelated }
+#stage { height: calc(100vh - 8.1rem - 88px); height: calc(100dvh - 8.1rem - 88px); min-height: 324px; min-width: 0; display: flex; gap: 10px }
+#map { flex: none; -webkit-tap-highlight-color: transparent }
+#map, #piece { background: #808080; image-rendering: pixelated; forced-color-adjust: none }
+#side { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden }
+#letters { font-family: ui-monospace, Consolas, monospace; line-height: 1.2; word-break: break-all; line-break: anywhere; color: #5c5c5c; cursor: pointer; user-select: none; -webkit-user-select: none; align-self: flex-start }
+#letters .read { color: #000 }
+#letters .wrong { background: #e13219; color: #fff }
+#buttons { display: flex; gap: 10px }
+button { flex: 1; min-height: 48px; padding: 6px 4px; border: 5px solid #000; border-radius: 0; background: #fff; color: #000; font: inherit; font-weight: 700; cursor: pointer }
+button:first-child { background: #000; color: #fff }
+:focus-visible { outline: 3px solid #1428aa; outline-offset: 2px }
+video { display: block; width: 100%; height: auto; border: 1px solid #000 }
+@media (min-width: 560px) and (max-height: 540px) {                  /* a phone held sideways: map on the left, words and buttons on the right */
+  body:has(#stage:not([hidden])) { max-width: none; padding-left: calc(50vw + 5px) }
+  body:has(#stage:not([hidden])) #stage { position: absolute; left: 10px; top: 10px; width: calc(50vw - 15px); height: calc(100vh - 20px); height: calc(100svh - 20px); min-height: 0 }
+}
+@media (forced-colors: active) { #map { outline-color: Highlight } #letters .wrong { forced-color-adjust: none } }
+</style>
+
+<header aria-live="polite">
+  <h1 id="title">A building in a QR code</h1>
+  <p id="text">Loading … <noscript>This page needs JavaScript to unpack the map.</noscript></p>
+</header>
+<div id="front" hidden><a id="code"><img src="media/real_code.png" alt="A QR code. It holds the map; tap it to open the map here."></a></div>
+<div id="stage" hidden>
+  <canvas id="map" tabindex="0" role="img" aria-label="The map. In the game, tap where the robot is, or use the arrow keys and Enter."></canvas>
+  <div id="side"><div id="letters" aria-hidden="true"></div><canvas id="piece" role="img" aria-label="What the lost robot has seen so far." hidden></canvas></div>
+</div>
+<div id="buttons" hidden></div>
+<section id="more" hidden>
+  <h2>How the robot does it</h2>
+  <p>It lays what it has seen over the whole map, in every place and every direction. Only when one place fits well, and clearly better than all others, does it say that it is sure. Until then it drives on.</p>
+  <p>For the test, the recording of one long drive was cut in two. Each half made a map, and the robot woke up all along the other half, <b>890 times</b> in all. It became sure <b>730 times</b>, 324 of them at first sight and 2 of them in the wrong place. 160 times it was still lost when the test ended.</p>
+  <p>The clip shows it all: the robot maps the floor, wakes up lost, and finds itself after driving 4.8&nbsp;m. The "2&nbsp;cm" in its last caption is not measured against the truth, but against the same program following the whole drive.</p>
+  <video src="media/real.mp4#t=0.1" width="1280" height="900" controls playsinline preload="metadata"></video>
+  <h2>What comes from where</h2>
+  <p>The map comes out of the code. If you tapped the code instead of scanning it, the page used its own copy of the same letters. The page itself, the views in the game and the robot's answers come from the web. A program in MATLAB worked out the views and the answers beforehand.</p>
+  <p>It is all one drive of one real robot, recorded at the University of Freiburg in 2003. The first half made the map in the code, and the four places of the game are from the second half. They were picked by hand, because most places on this floor look too much alike for a fair puzzle.</p>
+  <p>Recording: <a href="https://dspace.mit.edu/handle/1721.1/62290">fr079</a>, published by Cyrill Stachniss (CC0).</p>
+</section>
+<script src="media/robots.js"></script>
+<script src="page.js"></script>
+<script>
+  // Still "Loading" down here? Then a file is missing or the browser is too old
+  var text = document.getElementById('text');
+  if (/^Loading/.test(text.textContent)) text.textContent = 'This page could not start. Load it again, or open it in an up-to-date web browser.';
+</script>
+</html>
