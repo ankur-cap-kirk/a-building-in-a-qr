@@ -80,14 +80,21 @@ You need MATLAB with the Computer Vision Toolbox (only to read QR codes) and the
 | [`slam.m`](slam.m) | The mapping loop: guess from the wheels, line the sweep up, draw it |
 | [`GridMap.m`](GridMap.m) | The map: drawing, squeezing, QR code in and out |
 | [`BlobMap.m`](BlobMap.m) | The stretches of wall that the robot lines its sweeps up with |
-| [`findSelf.m`](findSelf.m), [`lostRobot.m`](lostRobot.m) | Finding out where you are with no first guess |
+| [`lostRobot.m`](lostRobot.m) | Finding out where you are with no first guess |
 | [`qrEncode.m`](qrEncode.m) | Writes QR codes of every size but one, which some readers get wrong |
 | [`index.html`](index.html), [`page.js`](page.js) | The page behind the code: unpacks the map and plays the game, with no libraries |
-| [`readLog.m`](readLog.m) | Reads the recording of a real robot (a CARMEN log file) |
-| [`simBuilding.m`](simBuilding.m), [`simDrive.m`](simDrive.m) | Random buildings, and robots with a noisy laser and imprecise wheels |
-| [`realBuilding.m`](realBuilding.m), [`benchmark.m`](benchmark.m), [`dropRobot.m`](dropRobot.m) | The tests behind the two tables, and the lost robots in both |
+| [`demo.m`](demo.m) | The whole story in one building, live or as a clip |
+| [`realBuilding.m`](realBuilding.m), [`benchmark.m`](benchmark.m) | The tests behind the two tables |
 | [`check.m`](check.m), [`check.js`](check.js) | Do the main parts still work? |
-| [`place.m`](place.m), [`seenFrom.m`](seenFrom.m) | Move points from the robot's view into the map, and back |
+
+The helpers are in the folder [`private`](private). The files above find them there by themselves, but you cannot call them from the Command Window:
+
+| File | What it does |
+|---|---|
+| [`readLog.m`](private/readLog.m) | Reads the recording of a real robot (a CARMEN log file) |
+| [`simBuilding.m`](private/simBuilding.m), [`simDrive.m`](private/simDrive.m) | Random buildings, and robots with a noisy laser and imprecise wheels |
+| [`dropRobot.m`](private/dropRobot.m) | The lost robots in both tests |
+| [`place.m`](private/place.m), [`seenFrom.m`](private/seenFrom.m) | Move points from the robot's view into the map, and back |
 
 ## The page
 
