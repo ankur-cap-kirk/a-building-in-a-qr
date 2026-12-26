@@ -1,6 +1,6 @@
 # A Building in a QR Code
 
-[![A robot draws an occupancy grid of a real office floor, the grid becomes a QR code, and a lost robot uses the code to find itself](media/real.gif)](media/real.mp4)
+[![A robot draws an occupancy grid of a real office floor, the grid becomes a QR code, and a lost robot uses the code to find itself](media/real.gif)](https://ankur-cap-kirk.github.io/a-building-in-a-qr/media/real.mp4)
 
 **This QR code is the map of a real office floor, about 40 m long, drawn from a robot's laser scans.** Scan it with a phone, and a web page unpacks the building from the letters in the link. Then you are the robot, lost somewhere inside. Can you find out where? On a computer, click the code.
 
@@ -37,7 +37,7 @@ Nobody measured where the robot really was. The corrected path was worked out fr
 
 ### In simulation
 
-[![The same in a simulated building](media/demo.gif)](media/demo.mp4)
+[![The same in a simulated building](media/demo.gif)](https://ankur-cap-kirk.github.io/a-building-in-a-qr/media/demo.mp4)
 
 Here the truth is known. These are 20 random office floors of 900 m² that were never used while writing the program, with 200 lost robots that may drive up to 15 m each.
 
@@ -95,7 +95,7 @@ It is at <https://ankur-cap-kirk.github.io/a-building-in-a-qr/>. GitHub Pages se
 
 The map comes out of the link and from nothing else. What the robot sees in the four places of the game, and the right answers, are in [`media/robots.js`](media/robots.js), worked out beforehand in MATLAB. That file also holds a copy of the letters, for visitors who click the code instead of scanning it. The four places were picked by hand, because most places on this floor look too much alike for a fair puzzle.
 
-To put it at another address, write that into `Page` in [`GridMap.m`](GridMap.m), then run `realBuilding`, `demo("data/fr079.log.gz", 211, "media/real")` and `demo(103, 24, "media/demo")` to make the codes and clips again, and copy `index.html`, `page.js` and the folder `media` there. Choose an address that will never change, because a printed code cannot be changed either. Up to 120 characters, the code on the page stays as small as it is.
+To put it at another address, write that into `Page` in [`GridMap.m`](GridMap.m), then run `realBuilding`, `demo("data/fr079.log.gz", 211, "media/real")` and `demo(103, 24, "media/demo")` to make the codes and clips again, and copy `index.html`, `page.js` and the folder `media` there and change the links in this README. Choose an address that will never change, because a printed code cannot be changed either. Up to 120 characters, the code on the page stays as small as it is.
 
 ## Limits
 
